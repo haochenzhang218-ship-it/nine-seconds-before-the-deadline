@@ -55,9 +55,9 @@ function loadJson<T>(name: string): T {
 
 // --- read the entry's own files -------------------------------------------
 const manifest = loadJson<EntryManifest>("entry.json");
-const post = loadJson<{ post: string }>("POST.json");
+const post = loadJson<{ url: string }>("POST.json");
 
-if (typeof post.post !== "string" || !/^https:\/\/(x\.com|twitter\.com)\/\w+\/status\/\d+$/.test(post.post)) {
+if (typeof post.url !== "string" || !/^https:\/\/(x\.com|twitter\.com)\/\w+\/status\/\d+$/.test(post.url)) {
   fail("POST.json must name a post address on X, https://x.com/<handle>/status/<id>");
 }
 if (manifest.bounty !== "post-x-nine-seconds-before-the-20261129-0600") {
@@ -78,7 +78,7 @@ const summary = {
   bounty: manifest.bounty,
   bountyUrl: manifest.bountyUrl,
   title: manifest.title,
-  post: post.post,
+  url: post.url,
   playCode: manifest.playCode,
   referralCode: manifest.referralCode,
   referralLink: manifest.referralLink,
@@ -104,7 +104,7 @@ const outPath = join(outDir, "entry-summary.json");
 writeFileSync(outPath, JSON.stringify(summary, null, 2) + "\n", "utf8");
 
 console.log(`Nine seconds before the deadline — ${manifest.title}`);
-console.log(`post: ${post.post}`);
+console.log(`url: ${post.url}`);
 console.log(`play code: ${manifest.playCode}`);
 console.log(`video: ${manifest.video.file}, ${manifest.video.durationSeconds}s, ${manifest.video.width}x${manifest.video.height}@${manifest.video.fps}`);
 console.log(`shots: ${manifest.shots.length}, narration lines: ${manifest.shots.length}`);
